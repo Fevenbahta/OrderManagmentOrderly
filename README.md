@@ -4,7 +4,7 @@ A complete order management application with **ASP.NET Core 8 Web API** backend 
 
 ---
 
-##  Table of Contents
+## Table of Contents
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Quick Start](#quick-start)
@@ -18,7 +18,7 @@ A complete order management application with **ASP.NET Core 8 Web API** backend 
 
 ---
 
-##  Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -35,7 +35,7 @@ A complete order management application with **ASP.NET Core 8 Web API** backend 
 
 ---
 
-##  Project Structure
+## Project Structure
 OrderManagement/
 │
 ├── OrderManagement.API/ # ASP.NET Core backend
@@ -78,7 +78,7 @@ text
 
 ---
 
-##  Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -96,8 +96,8 @@ cd OrderManagement
 # The repo contains two branches:
 # - Backend (ASP.NET Core API)
 # - Frontend (React application)
- Backend Setup
-
+Backend Setup
+bash
 # Switch to Backend branch
 git checkout Backend
 
@@ -129,6 +129,7 @@ json
   }
 }
 Default Admin Account (auto-seeded)
+
 Email: admin@ordermanagement.com
 
 Password: Admin@123456
@@ -153,13 +154,15 @@ Create .env file:
 
 env
 VITE_API_URL=http://localhost:5000/api
-🗄 Database Migrations
+Database Migrations
 Three migrations in order:
 
 #	Migration	Changes
-
+1	Initial	User and role tables
+2	Products	Product catalog
+3	Orders	Order and line items
 Run Migrations (from Backend branch)
-
+bash
 cd OrderManagement.API
 
 # Update to latest migration
@@ -173,7 +176,7 @@ dotnet ef migrations remove
 
 # View migrations
 dotnet ef migrations list
- Authentication & Authorization
+Authentication & Authorization
 Roles
 Role	Permissions
 Admin	Full CRUD on products, view all orders, delete any order
@@ -222,7 +225,7 @@ VAT — entered as a dollar amount
 
 Total — read-only, Subtotal + VAT
 
- API Endpoints
+API Endpoints
 Authentication
 Method	Endpoint	Description	Access
 POST	/api/auth/register	Register new user	Public
@@ -242,7 +245,7 @@ GET	/api/orders/{id}	Get order by ID	Own order or Admin
 POST	/api/orders	Create new order	Authenticated
 PUT	/api/orders/{id}	Update order	Own order or Admin
 DELETE	/api/orders/{id}	Delete order	Admin
- Branch Structure
+Branch Structure
 This repository uses two branches:
 
 text
@@ -262,7 +265,7 @@ git checkout main
 
 # See all branches
 git branch -a
- Building for Production
+Building for Production
 Backend Publish
 bash
 cd OrderManagement.API
@@ -279,10 +282,8 @@ cd order-management-ui
 npm run build
 
 # Output will be in ./dist folder
-
-#Docker Support (Optional)
-Backend Dockerfile:
-
+Docker Support (Optional)
+Backend Dockerfile
 dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 WORKDIR /app
@@ -304,10 +305,7 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "OrderManagement.API.dll"]
-
-
-Frontend Dockerfile:
-
+Frontend Dockerfile
 dockerfile
 FROM node:18 AS build
 WORKDIR /app
@@ -320,3 +318,20 @@ FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
+Build and Run with Docker Compose
+yaml
+version: '3.8'
+services:
+  backend:
+    build: ./OrderManagement.API
+    ports:
+      - "5000:80"
+    environment:
+      - ConnectionStrings__DefaultConnection=Data Source=orderManagement.db
+      
+  frontend:
+    build: ./order-management-ui
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
