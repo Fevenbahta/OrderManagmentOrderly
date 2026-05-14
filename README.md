@@ -279,9 +279,8 @@ cd order-management-ui
 npm run build
 
 # Output will be in ./dist folder
-# Deploy ./dist folder to Vercel/Netlify/static hosting
 
-Docker Support (Optional)
+#Docker Support (Optional)
 Backend Dockerfile:
 
 dockerfile
