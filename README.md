@@ -97,7 +97,7 @@ cd OrderManagement
 # - Backend (ASP.NET Core API)
 # - Frontend (React application)
  Backend Setup
-bash
+
 # Switch to Backend branch
 git checkout Backend
 
