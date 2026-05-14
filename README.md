@@ -1,123 +1,177 @@
 # OrderFlow — Full-Stack Order Management System
 
-A complete order management application with **ASP.NET Core 8 Web API** backend and **React + TypeScript** frontend.
+A modern full-stack order management platform built with ASP.NET Core 8 Web API and React + TypeScript.
 
 ---
 
-## Table of Contents
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [Backend Setup](#backend-setup)
-- [Frontend Setup](#frontend-setup)
-- [Database Migrations](#database-migrations)
-- [Authentication & Authorization](#authentication--authorization)
-- [API Endpoints](#api-endpoints)
-- [Branch Structure](#branch-structure)
-- [Building for Production](#building-for-production)
+# Overview
+
+OrderFlow is a scalable and production-ready order management system designed for businesses that need secure authentication, product management, order tracking, and role-based access control.
+
+The project includes:
+
+- ASP.NET Core 8 Web API backend
+- React 18 + TypeScript frontend
+- JWT Authentication
+- Entity Framework Core 8
+- SQLite database
+- Tailwind CSS UI
+- Docker support
 
 ---
 
-## Tech Stack
+# Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **Backend API** | ASP.NET Core 8 Web API |
-| **Authentication** | ASP.NET Core Identity + JWT Bearer |
-| **ORM** | Entity Framework Core 8 |
-| **Database** | SQLite (swap to SQL Server) |
-| **Frontend** | React 18 + TypeScript (Vite) |
-| **HTTP Client** | Axios |
-| **Forms** | React Hook Form |
-| **Routing** | React Router v6 |
-| **Styling** | Tailwind CSS |
-| **Notifications** | React Hot Toast |
+| Category | Technology |
+|---|---|
+| Backend | ASP.NET Core 8 Web API |
+| Frontend | React 18 + TypeScript |
+| ORM | Entity Framework Core 8 |
+| Database | SQLite |
+| Authentication | JWT Bearer |
+| Styling | Tailwind CSS |
+| Forms | React Hook Form |
+| Routing | React Router v6 |
+| HTTP Client | Axios |
+| Notifications | React Hot Toast |
 
 ---
 
-## Project Structure
-OrderManagement/
+# Features
+
+## Authentication & Authorization
+
+- JWT Authentication
+- ASP.NET Core Identity
+- Role-Based Access Control
+- Protected API Endpoints
+- Secure Password Hashing
+
+## Product Management
+
+- Create Products
+- Update Products
+- Soft Delete Products
+- Product Activation/Deactivation
+- Product Catalog System
+
+## Order Management
+
+- Create Orders
+- Multiple Order Line Items
+- VAT Calculation
+- Auto Generated Order Numbers
+- Customer Tracking
+- User-Specific Orders
+
+## Admin Features
+
+- Full Product CRUD
+- View All Orders
+- Manage Products
+- Admin Authorization Layer
+
+---
+
+# Project Structure
+
+```bash
+OrderFlow/
 │
-├── OrderManagement.API/ # ASP.NET Core backend
-│ ├── Controllers/
-│ │ ├── AuthController.cs
-│ │ ├── ProductsController.cs
-│ │ └── OrdersController.cs
-│ ├── Models/
-│ │ ├── AppUser.cs
-│ │ ├── Product.cs
-│ │ ├── Order.cs
-│ │ └── OrderItem.cs
-│ ├── DTOs/
-│ ├── Data/
-│ │ ├── ApplicationDbContext.cs
-│ │ └── DbInitializer.cs
-│ ├── Services/
-│ │ ├── TokenService.cs
-│ │ └── OrderNumberService.cs
-│ ├── Migrations/
-│ └── Program.cs
+├── OrderManagement.API/
+│   ├── Controllers/
+│   ├── DTOs/
+│   ├── Data/
+│   ├── Models/
+│   ├── Services/
+│   ├── Migrations/
+│   └── Program.cs
 │
-├── order-management-ui/ # React frontend
-│ ├── src/
-│ │ ├── pages/
-│ │ │ ├── auth/
-│ │ │ ├── products/
-│ │ │ └── orders/
-│ │ ├── components/
-│ │ │ ├── ui/
-│ │ │ └── layout/
-│ │ ├── contexts/
-│ │ ├── services/
-│ │ └── types/
-│ └── package.json
+├── order-management-ui/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── contexts/
+│   │   └── types/
+│   └── package.json
 │
-└── README.md # This file
-
-text
+└── README.md
+```
 
 ---
 
-## Quick Start
+# Quick Start
 
-### Prerequisites
+## Prerequisites
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Node.js 18+](https://nodejs.org/)
-- [Git](https://git-scm.com/)
+Install the following tools before starting:
 
-### Clone & Setup
+- .NET 8 SDK
+- Node.js 18+
+- Git
 
+---
 
-# Clone the repository
-git clone <your-repo-url>
-cd OrderManagement
+# Clone Repository
 
-# The repo contains two branches:
-# - Backend (ASP.NET Core API)
-# - Frontend (React application)
-Backend Setup
-bash
-# Switch to Backend branch
+```bash
+git clone <your-repository-url>
+
+cd OrderFlow
+```
+
+---
+
+# Backend Setup
+
+## Switch to Backend Branch
+
+```bash
 git checkout Backend
+```
 
-# Navigate to API project
+## Navigate to API
+
+```bash
 cd OrderManagement.API
+```
 
-# Restore dependencies
+## Restore Dependencies
+
+```bash
 dotnet restore
+```
 
-# Apply database migrations
+## Apply Database Migrations
+
+```bash
 dotnet ef database update
+```
 
-# Run the API
+## Run the Backend
+
+```bash
 dotnet run
-The API will run at: http://localhost:5000
+```
 
-Configuration
-Create appsettings.Development.json:
+Backend URL:
 
-json
+```bash
+http://localhost:5000
+```
+
+---
+
+# Backend Configuration
+
+Create:
+
+```bash
+appsettings.Development.json
+```
+
+```json
 {
   "ConnectionStrings": {
     "DefaultConnection": "Data Source=orderManagement.db"
@@ -128,210 +182,308 @@ json
     "Audience": "OrderManagementClient"
   }
 }
-Default Admin Account (auto-seeded)
+```
 
+---
+
+# Default Admin Account
+
+```text
 Email: admin@ordermanagement.com
-
 Password: Admin@123456
+```
 
-Frontend Setup
-bash
-# Switch to Frontend branch
+---
+
+# Frontend Setup
+
+## Switch to Frontend Branch
+
+```bash
 git checkout Frontend
+```
 
-# Navigate to UI project
-cd ordermanagementui
+## Navigate to Frontend
 
-# Install dependencies
+```bash
+cd order-management-ui
+```
+
+## Install Dependencies
+
+```bash
 npm install
+```
 
-# Start development server
+## Start Frontend Server
+
+```bash
 npm run dev
-The frontend will run at: http://localhost:8080
+```
 
-Environment Variables
-Create .env file:
+Frontend URL:
 
-env
+```bash
+http://localhost:8080
+```
+
+---
+
+# Environment Variables
+
+Create a `.env` file:
+
+```env
 VITE_API_URL=http://localhost:5000/api
-Database Migrations
-Three migrations in order:
+```
 
-#	Migration	Changes
-1	Initial	User and role tables
-2	Products	Product catalog
-3	Orders	Order and line items
-Run Migrations (from Backend branch)
-bash
-cd OrderManagement.API
+---
 
-# Update to latest migration
+# Authentication Flow
+
+```text
+User Login/Register
+        ↓
+JWT Token Generated
+        ↓
+Frontend Stores Token
+        ↓
+Protected Requests Sent
+        ↓
+Backend Validates JWT
+```
+
+---
+
+# Database Migrations
+
+| Migration | Description |
+|---|---|
+| Initial | Users & Roles |
+| Products | Product Catalog |
+| Orders | Orders & Order Items |
+
+---
+
+# EF Core Commands
+
+```bash
+# Update Database
 dotnet ef database update
 
-# Add new migration
+# Add Migration
 dotnet ef migrations add MigrationName
 
-# Remove last migration (if needed)
+# Remove Last Migration
 dotnet ef migrations remove
 
-# View migrations
+# View Migration List
 dotnet ef migrations list
-Authentication & Authorization
-Roles
-Role	Permissions
-Admin	Full CRUD on products, view all orders, delete any order
-User	View active products, create orders, view own orders only
-JWT Flow
-User registers/logins → receives JWT token
+```
 
-Frontend stores token in localStorage
+---
 
-Token sent in Authorization: Bearer <token> header
+# Product Model
 
-Backend validates token for protected routes
+```text
+Product
+├── ProductName
+├── Code
+├── Price
+├── Description
+├── Unit
+└── IsActive
+```
 
-Product Fields
-ProductName — string, required
+---
 
-Code — string, unique, required
+# Order Structure
 
-Price — decimal, required
+```text
+Order
+├── CustomerName
+├── OrderDate
+├── OrderNumber
+├── TotalAmount
+└── OrderItems[]
 
-Description — string, optional
+OrderItem
+├── Product
+├── Quantity
+├── UnitPrice
+├── VAT
+└── Total
+```
 
-Unit — string (pcs, kg, box, etc.)
+---
 
-Order Header Fields
-UserId — FK to the creating user (auto-set)
+# API Endpoints
 
-OrderDate — auto-set on creation
+## Authentication
 
-OrderNumber — auto-generated (ORD-YYYYMMDD-XXXXXX)
+| Method | Endpoint |
+|---|---|
+| POST | /api/auth/register |
+| POST | /api/auth/login |
 
-CustomerName — required
+---
 
-TotalAmount — read-only, calculated from line items
+## Products
 
-Order Line Item Fields
-Product — selected from product catalog
+| Method | Endpoint |
+|---|---|
+| GET | /api/products |
+| GET | /api/products/all |
+| GET | /api/products/{id} |
+| POST | /api/products |
+| PUT | /api/products/{id} |
+| DELETE | /api/products/{id} |
 
-Quantity — entered by user
+---
 
-UnitPrice — read-only, pulled from product price
+## Orders
 
-Subtotal — read-only, Quantity × UnitPrice
+| Method | Endpoint |
+|---|---|
+| GET | /api/orders |
+| GET | /api/orders/{id} |
+| POST | /api/orders |
+| PUT | /api/orders/{id} |
+| DELETE | /api/orders/{id} |
 
-VAT — entered as a dollar amount
+---
 
-Total — read-only, Subtotal + VAT
+# Branch Structure
 
-API Endpoints
-Authentication
-Method	Endpoint	Description	Access
-POST	/api/auth/register	Register new user	Public
-POST	/api/auth/login	Login & get JWT	Public
-Products
-Method	Endpoint	Description	Access
-GET	/api/products	Get active products	Authenticated
-GET	/api/products/all	Get all products (incl. inactive)	Admin
-GET	/api/products/{id}	Get product by ID	Authenticated
-POST	/api/products	Create new product	Admin
-PUT	/api/products/{id}	Update product	Admin
-DELETE	/api/products/{id}	Soft delete product	Admin
-Orders
-Method	Endpoint	Description	Access
-GET	/api/orders	Get orders (Admin: all, User: own)	Authenticated
-GET	/api/orders/{id}	Get order by ID	Own order or Admin
-POST	/api/orders	Create new order	Authenticated
-PUT	/api/orders/{id}	Update order	Own order or Admin
-DELETE	/api/orders/{id}	Delete order	Admin
-Branch Structure
-This repository uses two branches:
+```bash
+main
+├── Backend
+└── Frontend
+```
 
-text
-main (or master)     # This README + project overview
-├── Backend          # ASP.NET Core API code (capital B)
-└── Frontend         # React frontend code (capital F)
-Switching between branches
-bash
-# Work on backend
+---
+
+# Branch Commands
+
+```bash
+# Backend
 git checkout Backend
 
-# Work on frontend
+# Frontend
 git checkout Frontend
 
-# Return to main
+# Main
 git checkout main
+```
 
-# See all branches
-git branch -a
-Building for Production
-Backend Publish
-bash
-cd OrderManagement.API
+---
 
-# Publish to ./publish folder
-dotnet publish -c Release -o ./publish
+# Docker Support
 
-# Deploy ./publish folder to your hosting provider (IIS/Azure/AWS)
-Frontend Build
-bash
-cd order-management-ui
+## Backend Dockerfile
 
-# Create production build
-npm run build
-
-# Output will be in ./dist folder
-Docker Support (Optional)
-Backend Dockerfile
-dockerfile
+```dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 WORKDIR /app
 EXPOSE 80
-EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
-COPY ["OrderManagement.API/OrderManagement.API.csproj", "OrderManagement.API/"]
-RUN dotnet restore "OrderManagement.API/OrderManagement.API.csproj"
-COPY . .
-WORKDIR "/src/OrderManagement.API"
-RUN dotnet build "OrderManagement.API.csproj" -c Release -o /app/build
 
-FROM build AS publish
-RUN dotnet publish "OrderManagement.API.csproj" -c Release -o /app/publish
+COPY . .
+
+RUN dotnet restore
+RUN dotnet publish -c Release -o /app/publish
 
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+
+COPY --from=build /app/publish .
+
 ENTRYPOINT ["dotnet", "OrderManagement.API.dll"]
-Frontend Dockerfile
-dockerfile
+```
+
+---
+
+## Frontend Dockerfile
+
+```dockerfile
 FROM node:18 AS build
+
 WORKDIR /app
+
 COPY package*.json ./
+
 RUN npm install
+
 COPY . .
+
 RUN npm run build
 
 FROM nginx:alpine
+
 COPY --from=build /app/dist /usr/share/nginx/html
+
 EXPOSE 80
+
 CMD ["nginx", "-g", "daemon off;"]
-Build and Run with Docker Compose
-yaml
+```
+
+---
+
+# Docker Compose
+
+```yaml
 version: '3.8'
+
 services:
   backend:
     build: ./OrderManagement.API
     ports:
       - "5000:80"
-    environment:
-      - ConnectionStrings__DefaultConnection=Data Source=orderManagement.db
-      
+
   frontend:
     build: ./order-management-ui
     ports:
       - "8080:80"
     depends_on:
       - backend
+```
+
+---
+
+# Production Build
+
+## Backend
+
+```bash
+dotnet publish -c Release -o ./publish
+```
+
+## Frontend
+
+```bash
+npm run build
+```
+
+---
+
+# Future Improvements
+
+- Dashboard Analytics
+- Email Notifications
+- Inventory Tracking
+- PDF Invoice Export
+- Dark Mode
+- Multi-Tenant Support
+- Redis Caching
+- Docker Compose Deployment
+- CI/CD Pipeline
+
+---
+
+
+
+# Author
+
+Developed using ASP.NET Core 8 and React TypeScript.
