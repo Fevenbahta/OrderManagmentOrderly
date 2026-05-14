@@ -1,0 +1,117 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap");
+
+/* Warm Gray Palette
+   Umber #5D4E49 · Gray #81756E · Battleship #A49B93 · Silver #C7C1B8 · Alabaster #EAE7DC */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.954 0.008 75);          /* Alabaster */
+  --foreground: oklch(0.34 0.012 40);           /* Umber */
+  --card: oklch(0.985 0.005 75);
+  --card-foreground: oklch(0.34 0.012 40);
+  --popover: oklch(0.985 0.005 75);
+  --popover-foreground: oklch(0.34 0.012 40);
+  --primary: oklch(0.34 0.012 40);              /* Umber */
+  --primary-foreground: oklch(0.954 0.008 75);
+  --secondary: oklch(0.835 0.008 60);           /* Silver */
+  --secondary-foreground: oklch(0.34 0.012 40);
+  --muted: oklch(0.9 0.008 70);
+  --muted-foreground: oklch(0.5 0.012 45);      /* Gray */
+  --accent: oklch(0.71 0.012 55);               /* Battleship */
+  --accent-foreground: oklch(0.985 0.005 75);
+  --destructive: oklch(0.55 0.18 28);
+  --destructive-foreground: oklch(0.985 0.005 75);
+  --border: oklch(0.835 0.008 60);
+  --input: oklch(0.88 0.008 65);
+  --ring: oklch(0.5 0.012 45);
+  --sidebar: oklch(0.92 0.008 70);
+  --sidebar-foreground: oklch(0.34 0.012 40);
+  --sidebar-primary: oklch(0.34 0.012 40);
+  --sidebar-primary-foreground: oklch(0.954 0.008 75);
+  --sidebar-accent: oklch(0.86 0.008 65);
+  --sidebar-accent-foreground: oklch(0.34 0.012 40);
+  --sidebar-border: oklch(0.78 0.008 60);
+  --sidebar-ring: oklch(0.5 0.012 45);
+}
+
+.dark {
+  --background: oklch(0.22 0.008 40);
+  --foreground: oklch(0.93 0.008 70);
+  --card: oklch(0.27 0.01 40);
+  --card-foreground: oklch(0.93 0.008 70);
+  --popover: oklch(0.27 0.01 40);
+  --popover-foreground: oklch(0.93 0.008 70);
+  --primary: oklch(0.88 0.008 65);
+  --primary-foreground: oklch(0.27 0.01 40);
+  --secondary: oklch(0.34 0.012 40);
+  --secondary-foreground: oklch(0.93 0.008 70);
+  --muted: oklch(0.32 0.01 40);
+  --muted-foreground: oklch(0.71 0.012 55);
+  --accent: oklch(0.5 0.012 45);
+  --accent-foreground: oklch(0.954 0.008 75);
+  --destructive: oklch(0.6 0.2 28);
+  --destructive-foreground: oklch(0.985 0.005 75);
+  --border: oklch(0.36 0.012 40);
+  --input: oklch(0.36 0.012 40);
+  --ring: oklch(0.71 0.012 55);
+  --sidebar: oklch(0.19 0.008 40);
+  --sidebar-foreground: oklch(0.93 0.008 70);
+  --sidebar-primary: oklch(0.88 0.008 65);
+  --sidebar-primary-foreground: oklch(0.27 0.01 40);
+  --sidebar-accent: oklch(0.3 0.01 40);
+  --sidebar-accent-foreground: oklch(0.93 0.008 70);
+  --sidebar-border: oklch(0.32 0.01 40);
+  --sidebar-ring: oklch(0.71 0.012 55);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}
